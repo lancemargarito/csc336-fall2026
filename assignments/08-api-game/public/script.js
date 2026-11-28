@@ -110,7 +110,15 @@ async function lossRender() {
 }
 
 async function postScore(username, score) {
-    let message = await fetch("https://card-game-0kfd.onrender.com/postScore/" + username + "/" + score);
+    let message = await fetch("https://card-game-0kfd.onrender.com/postScore", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(
+            {username:username,
+            score: score}
+        )
+    })
+    // } + username + "/" + score);
     let json = await message.json();
     return json;
 }

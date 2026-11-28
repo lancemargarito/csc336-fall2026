@@ -55,16 +55,23 @@ app.get("/returnCardsAndShuffle/:deckID", async (req, res) => {
     res.send(jsonOne,jsonTwo);
 })
 
-app.post("/postScore/:user/:score", async (req, res) => {
-    let username = req.params.user;
-    let score = Number(req.params.score);
-
+app.post("/postScore", async (req, res) => {
+   
     let scoreSubmission = {
-        username : username,
-        score: score
-    };
+        username : req.body.username,
+        score: req.body.score
+    }
 
     await streakScores.insertOne(scoreSubmission);
+
+
+
+    // let scoreSubmission = {
+    //     username : username,
+    //     score: score
+    // };
+
+    // await streakScores.insertOne(scoreSubmission);
 
     let test = streakScores.find({});
     let allScores = await test.toArray();
