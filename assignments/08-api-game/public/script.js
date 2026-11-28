@@ -128,6 +128,9 @@ async function lossRender() {
     
     scoreSubmissionForm.addEventListener("submit", (e) => {
         e.preventDefault();
+
+        scoreSubmissionForm.innerHTML = ""; // Remove form so you can't repeatedly submit your score from the same game.
+
         let allRecordsTest = postScore(String(usernameInput.value), Number(streak));
         console.log(allRecordsTest);
         leaderboardRender();
