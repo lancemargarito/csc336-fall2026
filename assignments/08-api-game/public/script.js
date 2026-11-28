@@ -95,7 +95,7 @@ async function leaderboardRender() {
 
     for (let i = 0; i < scores.length; i++) {
         let div = document.createElement("div");
-        div.innerHTML = (i+1) + ".   Username: " + scores[i].username + "   Score: " + scores[i].score;
+        div.innerHTML = (i+1) + ".   Username: " + scores[i].username + "                  Score: " + scores[i].score;
         leaderboardDiv.append(div);
     }
 
