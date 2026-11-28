@@ -67,7 +67,7 @@ function render() {
 
     let imageTest = document.createElement("img");
     imageTest.src = "https://deckofcardsapi.com/static/img/5S.png";
-    cardDiv.imageTest(imageTest);
+    cardDiv.append(imageTest);
 
     let questionDiv = document.createElement("div");
     questionDiv.innerHTML = "Will the next card be of higher or lower value?";
