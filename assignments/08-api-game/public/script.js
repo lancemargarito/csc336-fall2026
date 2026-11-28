@@ -66,7 +66,7 @@ function render() {
     cardDiv.append(currentCardDiv);
 
     let imageTest = document.createElement("img");
-    imageTest.src = "https://deckofcardsapi.com/static/img/5S.png";
+    imageTest.src = currentCard.cards[0].image;
     cardDiv.append(imageTest);
 
     let questionDiv = document.createElement("div");
