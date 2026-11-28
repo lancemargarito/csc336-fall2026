@@ -91,6 +91,13 @@ async function leaderboardRender() {
     let scores = await fetchTopScores();
     console.log(scores)
 
+    scoresLength = scores.length    
+
+    for (let i = 0; i < scores.length; i++) {
+        let div = document.createElement("div");
+        div.innerHTML = i + ". " + scores[i].username + ":" + scores[i].score;
+    }
+
 }
 
 async function lossRender() {
