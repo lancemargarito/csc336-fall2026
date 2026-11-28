@@ -65,6 +65,10 @@ function render() {
     currentCardDiv.innerHTML = "The current card is the " + currentCard.cards[0].value + " of " + currentCard.cards[0].suit;
     cardDiv.append(currentCardDiv);
 
+    let imageTest = document.createElement("img");
+    imageTest.src = "https://deckofcardsapi.com/static/img/5S.png";
+    cardDiv.imageTest(imageTest);
+
     let questionDiv = document.createElement("div");
     questionDiv.innerHTML = "Will the next card be of higher or lower value?";
     cardDiv.append(questionDiv);
@@ -246,7 +250,9 @@ lowerHigherForm.addEventListener("submit", async (e) => {
     nextCard = await drawCard();
 
     console.log("Current card: " + currentCard.cards[0].value, currentCard.cards[0].suit);
+    console.log(currentCard);
     console.log("Next card: " + nextCard.cards[0].value, nextCard.cards[0].suit)
+    console.log(nextCard);
     console.log("Button clicked: " + clickedButton.value)
 
     render();
