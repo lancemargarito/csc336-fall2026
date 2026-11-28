@@ -86,7 +86,7 @@ function render() {
 } 
 
 async function leaderboardRender() {
-    leaderboardDiv = "";
+    leaderboardDiv.innerHTML = "";
 
     leaderboardDiv.innerHTML = "Leaderboard"
 
