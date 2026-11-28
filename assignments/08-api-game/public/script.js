@@ -51,6 +51,12 @@ async function returnCardsAndShuffle() {
     return json;
 }
 
+async function fetchTopScores() {
+    let response = await fetch("https://card-game-0kfd.onrender.com/leaderboard");
+    let json = await response.json();
+    return json;
+}
+
 function render() {
     cardDiv.innerHTML = "";
     lowerHigherForm.innerHTML = "";
@@ -78,6 +84,14 @@ function render() {
     lowerHigherForm.append(higherButton);
 
 } 
+
+async function leaderboardRender() {
+    leaderboardDiv.innerHTML = "Leaderboard"
+
+    let scores = await fetchTopScores();
+    console.log(scores)
+
+}
 
 async function lossRender() {
     cardDiv.innerHTML = "";
@@ -172,6 +186,7 @@ startForm.addEventListener("submit", async (e) => {
     nextCard = await drawCard()
 
     render();
+    leaderboardDiv();
     
     startForm.remove();
 
