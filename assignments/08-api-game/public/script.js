@@ -86,6 +86,8 @@ function render() {
 } 
 
 async function leaderboardRender() {
+    leaderboardDiv = "";
+
     leaderboardDiv.innerHTML = "Leaderboard"
 
     let scores = await fetchTopScores();
@@ -95,7 +97,7 @@ async function leaderboardRender() {
 
     for (let i = 0; i < scores.length; i++) {
         let div = document.createElement("div");
-        div.innerHTML = (i+1) + ".   Username: " + scores[i].username + "                  Score: " + scores[i].score;
+        div.innerHTML = (i+1) + ".  Username: " + scores[i].username + "   Score: " + scores[i].score;
         leaderboardDiv.append(div);
     }
 
@@ -128,6 +130,7 @@ async function lossRender() {
         e.preventDefault();
         let allRecordsTest = postScore(String(usernameInput.value), Number(streak));
         console.log(allRecordsTest);
+        leaderboardRender();
 
     })
 }
