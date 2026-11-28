@@ -104,7 +104,8 @@ async function lossRender() {
     
     scoreSubmissionForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        postScore(String(usernameInput.value), Number(streak));
+        let allRecordsTest = postScore(String(usernameInput.value), Number(streak));
+        console.log(allRecordsTest);
 
     })
 }
@@ -118,7 +119,7 @@ async function postScore(username, score) {
             score: score}
         )
     })
-    // } + username + "/" + score);
+
     let json = await message.json();
     return json;
 }

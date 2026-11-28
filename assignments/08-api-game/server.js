@@ -64,15 +64,6 @@ app.post("/postScore", async (req, res) => {
 
     await streakScores.insertOne(scoreSubmission);
 
-
-
-    // let scoreSubmission = {
-    //     username : username,
-    //     score: score
-    // };
-
-    // await streakScores.insertOne(scoreSubmission);
-
     let test = streakScores.find({});
     let allScores = await test.toArray();
     res.json(allScores);
