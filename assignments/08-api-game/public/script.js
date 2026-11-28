@@ -186,7 +186,7 @@ startForm.addEventListener("submit", async (e) => {
     nextCard = await drawCard()
 
     render();
-    leaderboardDiv();
+    leaderboardRender();
     
     startForm.remove();
 
