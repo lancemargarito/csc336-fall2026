@@ -7,7 +7,7 @@ let leaderboardDiv = document.querySelector("#leaderboardDiv");
 let currentDeck;
 
 // These will hold the card json.
-let previousCard;
+let previousCard = {}; // placeholder;
 let currentCard;
 let nextCard;
 
@@ -251,10 +251,10 @@ lowerHigherForm.addEventListener("submit", async (e) => {
         return;
     }
     
-    if (previousCard.cards) { // For everything except the first time, when there's no previous card.
+    if (!(Object.keys(previousCard).length == 0)) { // Discard only if not empty, like at the start.
         await discardCard(previousCard.cards[0].code);
     }
-
+    
 
     await discardCard(currentCard.cards[0].code); 
     previousCard = currentCard;
