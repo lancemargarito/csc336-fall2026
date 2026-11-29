@@ -216,7 +216,6 @@ startForm.addEventListener("submit", async (e) => {
     console.log("Deck:")
     console.log(currentDeck.deck_id)
 
-    previousCard = undefined
     currentCard = await drawCard();
     nextCard = await drawCard()
 
