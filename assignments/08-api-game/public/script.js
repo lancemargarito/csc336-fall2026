@@ -74,8 +74,12 @@ function render() {
     }
 
     let currentCardDiv = document.createElement("div");
-    currentCardDiv.innerHTML = "The current card is the " + currentCard.cards[0].value + " of " + currentCard.cards[0].suit;
+    currentCardDiv.innerHTML = "Your current card is the " + currentCard.cards[0].value + " of " + currentCard.cards[0].suit;
     cardDiv.append(currentCardDiv);
+
+    let questionDiv = document.createElement("div");
+    questionDiv.innerHTML = "Will the next card be of higher or lower value?";
+    cardDiv.append(questionDiv);
 
     let currentCardImage = document.createElement("img");
     currentCardImage.src = currentCard.cards[0].image;
@@ -84,10 +88,6 @@ function render() {
     let nextCardImageDiv = document.createElement("img");
     nextCardImageDiv.src = "https://deckofcardsapi.com/static/img/back.png" // I'm handling something from the deck of cards API directly here. This is a test to see if it works.
     cardDiv.append(nextCardImageDiv);
-
-    let questionDiv = document.createElement("div");
-    questionDiv.innerHTML = "Will the next card be of higher or lower value?";
-    cardDiv.append(questionDiv);
 
     let streakDiv = document.createElement("div");
     streakDiv.innerHTML = "Your streak is " + streak + "!";
@@ -127,7 +127,7 @@ async function lossRender() {
     cardDiv.innerHTML = "";
     lowerHigherForm.innerHTML = "";
 
-    let lostDiv = document.createElement("div");
+    let lostDiv = document.createElement("h1");
     lostDiv.innerHTML = "You lost!"
     cardDiv.append(lostDiv);
 

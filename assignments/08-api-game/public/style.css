@@ -1,3 +1,19 @@
-div {
-color: black;
+img {
+    align-items: center;
+    width: 50%;
+    height: 50%;
 }
+
+div {
+    font-size: 20px;
+    align-items: center;
+}
+
+#cardDiv, #lowerHigherForm {
+    background-color: green;
+}
+
+#leaderboardDiv {
+    background-color: greenyellow;
+}
+
