@@ -71,7 +71,7 @@ app.post("/postScore", async (req, res) => {
 
 app.get("/leaderboard", async (req, res) => {
     let test = streakScores.find({
-    }).sort({score: -1, username: -1}); 
+    }).sort({score: -1, username: -1}).limit(10); 
     // Should sort by score, then username in ascending order.
     let allScores = await test.toArray();
     

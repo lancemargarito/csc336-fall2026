@@ -108,7 +108,7 @@ function render() {
 async function leaderboardRender() {
     leaderboardDiv.innerHTML = "";
 
-    leaderboardDiv.innerHTML = "Leaderboard"
+    leaderboardDiv.innerHTML = "Leaderboard: Top 10"
 
     let scores = await fetchTopScores();
     console.log(scores)
