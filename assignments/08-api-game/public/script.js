@@ -32,31 +32,31 @@ async function getDeck() {
     let newDeck = await fetch("https://card-game-0kfd.onrender.com/newdeck");
     let json = await newDeck.json();
     return json;
-}
+} // Fetches deck JSON object from server.
 
 async function drawCard() {
     let card = await fetch("https://card-game-0kfd.onrender.com/drawcard/" + currentDeck.deck_id)
     let json = await card.json();
     return json;
-}
+} // Fetches card JSON from server.
 
 async function discardCard(code) {
     let response = await fetch("https://card-game-0kfd.onrender.com/discard/" + currentDeck.deck_id + "/" + code);
     let json = await response.json();
     return json;
-}
+}   // Calls server to tell cards of decks API to remove a card from the main deck and move it to another pile. Don't actually need JSON but couldn't it to work otherwise.
 
 async function returnCardsAndShuffle() {
     let response = await fetch("https://card-game-0kfd.onrender.com/returnCardsAndShuffle/" + currentDeck.deck_id);
     let json = await response.json();
     return json;
-}
+} // Calls server to return all discarded cards, then shuffle the whole deck. Same thing about not needing JSON.
 
 async function fetchTopScores() {
     let response = await fetch("https://card-game-0kfd.onrender.com/leaderboard");
     let json = await response.json();
     return json;
-}
+} // Fetches top 10 scores from server.
 
 function render() {
     cardDiv.innerHTML = "";
@@ -105,7 +105,7 @@ function render() {
     higherButton.innerHTML = "Higher!";
     lowerHigherForm.append(higherButton);
 
-} 
+} // Renders everything displayed after starting: higherLowerForm, the card descriptions, and the card images.
 
 async function leaderboardRender() {
     leaderboardDiv.innerHTML = "";
@@ -123,7 +123,7 @@ async function leaderboardRender() {
         leaderboardDiv.append(div);
     }
 
-}
+}   // Renders the leaderboard at the bottom.
 
 async function lossRender() {
     cardDiv.innerHTML = "";
@@ -158,7 +158,7 @@ async function lossRender() {
         leaderboardRender();
 
     })
-}
+} // Renders the things the player sees after losing, including being able to submit their username and score to the leaderboards (backend and mongoDB).
 
 async function postScore(username, score) {
     let message = await fetch("https://card-game-0kfd.onrender.com/postScore", {
@@ -172,7 +172,7 @@ async function postScore(username, score) {
 
     let json = await message.json();
     return json;
-}
+} // Actual call to server to post their username and score.
 
 function compareCards(current, next) {
     let currentValue = 0;
@@ -208,8 +208,7 @@ function compareCards(current, next) {
         }
     }
         
-}  
-// This function turns the value and suits of both inputted cards into numerical values. Then, it compares them, returning 1 if the Next card is bigger or 0 if the currentCard is bigger.
+}  // Turns card values and suits into numerical values, then compares them. Returns 0 if the nextcard was lower than the currentcard, or 1 if it was higher.
 
 startForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -226,14 +225,11 @@ startForm.addEventListener("submit", async (e) => {
     
     startForm.remove();
 
-    // When the player hits start, it draws a card. The player then has to guess 
-    // whether the next will be higher or lower. The lowerHigherForm event listener takes
-    // over from.
-
     console.log(currentCard.cards[0].value + " of " + currentCard.cards[0].suit);
     console.log(nextCard.cards[0].value + " of " + nextCard.cards[0].suit);
     
-})
+}) // currentCard is dependent on NextCard in the actual main game loop (below), so to start the player has to click the start to have the game begun in this event listener.
+// Other than that, this fetches the cards and renders everything to start the game.
 
 lowerHigherForm.addEventListener("submit", async (e) => {
 
@@ -275,11 +271,16 @@ lowerHigherForm.addEventListener("submit", async (e) => {
 
     console.log("Current card: " + currentCard.cards[0].value, currentCard.cards[0].suit);
     console.log("Next card: " + nextCard.cards[0].value, nextCard.cards[0].suit);
-    console.log("Button clicked: " + clickedButton.value)
+    // console.log("Button clicked: " + clickedButton.value)
 
     render();
 
 }) 
+
+// After beginning the game this event listener takes over.
+// Checks if result matches up with what the player guessed, if so it draws new cards and updates the streak.
+// Otherwise, it brings up the loss screen and lets the player submit their username and score.
+// The game uses 1 deck, so whenever the cards run out all discarded cards are returned to the deck and shuffled.
 
 
 

@@ -39,7 +39,7 @@ app.get("/discard/:deckID/:cardCode", async (req,res) => {
     let response = await fetch("https://deckofcardsapi.com/api/deck/" + deckID + "/pile/trash/add/?cards=" + cardCode);
     let json = await response.json();
     res.send(json);
-})
+}) // Discarding a card from the deck and moving it into a pile ("trash").
 
 app.get("/returnCardsAndShuffle/:deckID", async (req, res) => {
     let deckID = req.params.deckID;
@@ -53,7 +53,7 @@ app.get("/returnCardsAndShuffle/:deckID", async (req, res) => {
     let jsonTwo = await responseTwo.json();
     
     res.send(jsonOne,jsonTwo);
-})
+}) // Return cards from the trash pile back to the main deck. Then, shuffle them.
 
 app.post("/postScore", async (req, res) => {
    
@@ -67,7 +67,7 @@ app.post("/postScore", async (req, res) => {
     let test = streakScores.find({});
     let allScores = await test.toArray();
     res.json(allScores);
-})
+}) // Post username and score to the MongoDB database.
 
 app.get("/leaderboard", async (req, res) => {
     let test = streakScores.find({
@@ -77,9 +77,7 @@ app.get("/leaderboard", async (req, res) => {
     
     res.json(allScores);
 } 
-)
-
-
+) // Return the top 10 usernames/scores, sorted by highest score then username alphabetically.
 
 app.listen(port, () => {
     console.log("Server running.");
