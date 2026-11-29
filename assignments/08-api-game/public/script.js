@@ -62,13 +62,16 @@ function render() {
     cardDiv.innerHTML = "";
     lowerHigherForm.innerHTML = "";
 
-    let previousCardDiv = document.createElement("div");
-    previousCardDiv.innerHTML = "The previous card was the " + previousCard.cards[0].value + " of " + previousCard.cards[0].suit;
-    cardDiv.append(previousCardDiv);
+    if (!(Object.keys(previousCard).length == 0)) {
+        let previousCardDiv = document.createElement("div");
+        previousCardDiv.innerHTML = "The previous card was the " + previousCard.cards[0].value + " of " + previousCard.cards[0].suit;
+        cardDiv.append(previousCardDiv);
 
-    let previousCardImageDiv = document.createElement("img");
-    previousCardImageDiv.src = currentCard.cards[0].image;
-    cardDiv.append(previousCardImageDiv);
+        let previousCardImageDiv = document.createElement("img");
+        previousCardImageDiv.src = currentCard.cards[0].image;
+        cardDiv.append(previousCardImageDiv);
+        // Display the previousCard only once there is one.
+    }
 
     let currentCardDiv = document.createElement("div");
     currentCardDiv.innerHTML = "The current card is the " + currentCard.cards[0].value + " of " + currentCard.cards[0].suit;
