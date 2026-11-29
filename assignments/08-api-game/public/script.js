@@ -7,6 +7,7 @@ let leaderboardDiv = document.querySelector("#leaderboardDiv");
 let currentDeck;
 
 // These will hold the card json.
+let previousCard;
 let currentCard;
 let nextCard;
 
@@ -61,13 +62,25 @@ function render() {
     cardDiv.innerHTML = "";
     lowerHigherForm.innerHTML = "";
 
+    let previousCardDiv = document.createElement("div");
+    previousCardDiv.innerHTML = "The previous card was the " + previousCard.cards[0].value + " of " + previousCard.cards[0].suit;
+    cardDiv.append(previousCardDiv);
+
+    let previousCardImageDiv = document.createElement("img");
+    previousCardImageDiv.src = currentCard.cards[0].image;
+    cardDiv.append(previousCardImageDiv);
+
     let currentCardDiv = document.createElement("div");
     currentCardDiv.innerHTML = "The current card is the " + currentCard.cards[0].value + " of " + currentCard.cards[0].suit;
     cardDiv.append(currentCardDiv);
 
-    let imageTest = document.createElement("img");
-    imageTest.src = currentCard.cards[0].image;
-    cardDiv.append(imageTest);
+    let currentCardImage = document.createElement("img");
+    currentCardImage.src = currentCard.cards[0].image;
+    cardDiv.append(currentCardImage);
+
+    let nextCardImageDiv = document.createElement("img");
+    nextCardImageDiv.src = "https://deckofcardsapi.com/static/img/back.png" // I'm handling something from the deck of cards API directly here. This is a test to see if it works.
+    cardDiv.append(nextCardImageDiv);
 
     let questionDiv = document.createElement("div");
     questionDiv.innerHTML = "Will the next card be of higher or lower value?";
@@ -200,6 +213,7 @@ startForm.addEventListener("submit", async (e) => {
     console.log("Deck:")
     console.log(currentDeck.deck_id)
 
+    previousCard = undefined
     currentCard = await drawCard();
     nextCard = await drawCard()
 
@@ -237,22 +251,26 @@ lowerHigherForm.addEventListener("submit", async (e) => {
         return;
     }
     
-    let discard = await discardCard(currentCard.cards[0].code); 
+    if (previousCard.cards) { // For everything except the first time, when there's no previous card.
+        await discardCard(previousCard.cards[0].code);
+    }
+
+
+    await discardCard(currentCard.cards[0].code); 
+    previousCard = currentCard;
     currentCard = nextCard;
 
      console.log("Remaining cards: " + currentCard.remaining);
 
     if (nextCard.remaining < 1) { // Card json has the number of remaining cards in deck (that aren't in a pile).
         console.log("Shuffling the deck...");
-        let shuffle = await returnCardsAndShuffle();
+        await returnCardsAndShuffle();
     }
 
     nextCard = await drawCard();
 
     console.log("Current card: " + currentCard.cards[0].value, currentCard.cards[0].suit);
-    console.log(currentCard);
-    console.log("Next card: " + nextCard.cards[0].value, nextCard.cards[0].suit)
-    console.log(nextCard);
+    console.log("Next card: " + nextCard.cards[0].value, nextCard.cards[0].suit);
     console.log("Button clicked: " + clickedButton.value)
 
     render();
