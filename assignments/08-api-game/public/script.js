@@ -63,12 +63,11 @@ function render() {
     lowerHigherForm.innerHTML = "";
 
     if (!(Object.keys(previousCard).length == 0)) {
-        let previousCardImageDiv = document.createElement("img");
-        previousCardImageDiv.src = previousCard.cards[0].image;
-        cardDiv.append(previousCardImageDiv);
-        // Display the previousCard only once there is one.
+        let previousCardDiv = document.createElement("div");
+        previousCardDiv.innerHTML = "The previous card was the " + previousCard.cards[0].value + " of " + previousCard.cards[0].suit;
+        cardDiv.append(previousCardDiv);
     }
-
+    
     let currentCardDiv = document.createElement("div");
     currentCardDiv.innerHTML = "Your current card is the " + currentCard.cards[0].value + " of " + currentCard.cards[0].suit;
     cardDiv.append(currentCardDiv);
@@ -77,10 +76,15 @@ function render() {
     questionDiv.innerHTML = "Will the next card be of higher or lower value?";
     cardDiv.append(questionDiv);
 
+    let streakDiv = document.createElement("div");
+    streakDiv.innerHTML = "Your streak is " + streak + "!";
+    cardDiv.append(streakDiv);
+
     if (!(Object.keys(previousCard).length == 0)) {
-        let previousCardDiv = document.createElement("div");
-        previousCardDiv.innerHTML = "The previous card was the " + previousCard.cards[0].value + " of " + previousCard.cards[0].suit;
-        cardDiv.append(previousCardDiv);
+        let previousCardImageDiv = document.createElement("img");
+        previousCardImageDiv.src = previousCard.cards[0].image;
+        cardDiv.append(previousCardImageDiv);
+        // Display the previousCard only once there is one.
     }
 
     let currentCardImage = document.createElement("img");
@@ -90,10 +94,6 @@ function render() {
     let nextCardImageDiv = document.createElement("img");
     nextCardImageDiv.src = "https://deckofcardsapi.com/static/img/back.png" // I'm handling something from the deck of cards API directly here. This is a test to see if it works.
     cardDiv.append(nextCardImageDiv);
-
-    let streakDiv = document.createElement("div");
-    streakDiv.innerHTML = "Your streak is " + streak + "!";
-    cardDiv.append(streakDiv);
 
     let lowerButton = document.createElement("button");
     lowerButton.value = "lower";
