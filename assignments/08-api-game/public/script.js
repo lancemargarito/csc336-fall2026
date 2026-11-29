@@ -68,7 +68,7 @@ function render() {
         cardDiv.append(previousCardDiv);
 
         let previousCardImageDiv = document.createElement("img");
-        previousCardImageDiv.src = currentCard.cards[0].image;
+        previousCardImageDiv.src = previousCard.cards[0].image;
         cardDiv.append(previousCardImageDiv);
         // Display the previousCard only once there is one.
     }
@@ -256,9 +256,9 @@ lowerHigherForm.addEventListener("submit", async (e) => {
     if (!(Object.keys(previousCard).length == 0)) { // Discard only if not empty, like at the start.
         await discardCard(previousCard.cards[0].code);
     }
-    
 
     await discardCard(currentCard.cards[0].code); 
+
     previousCard = currentCard;
     currentCard = nextCard;
 
