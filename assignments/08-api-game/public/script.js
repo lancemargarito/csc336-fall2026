@@ -63,10 +63,6 @@ function render() {
     lowerHigherForm.innerHTML = "";
 
     if (!(Object.keys(previousCard).length == 0)) {
-        let previousCardDiv = document.createElement("div");
-        previousCardDiv.innerHTML = "The previous card was the " + previousCard.cards[0].value + " of " + previousCard.cards[0].suit;
-        cardDiv.append(previousCardDiv);
-
         let previousCardImageDiv = document.createElement("img");
         previousCardImageDiv.src = previousCard.cards[0].image;
         cardDiv.append(previousCardImageDiv);
@@ -80,6 +76,12 @@ function render() {
     let questionDiv = document.createElement("div");
     questionDiv.innerHTML = "Will the next card be of higher or lower value?";
     cardDiv.append(questionDiv);
+
+    if (!(Object.keys(previousCard).length == 0)) {
+        let previousCardDiv = document.createElement("div");
+        previousCardDiv.innerHTML = "The previous card was the " + previousCard.cards[0].value + " of " + previousCard.cards[0].suit;
+        cardDiv.append(previousCardDiv);
+    }
 
     let currentCardImage = document.createElement("img");
     currentCardImage.src = currentCard.cards[0].image;
