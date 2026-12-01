@@ -9,11 +9,6 @@ div {
     align-items: center;
 }
 
-#cardDiv, #lowerHigherForm {
-    background-color: green;
+body {
+    background-color: orange;
 }
-
-#leaderboardDiv {
-    background-color: greenyellow;
-}
-
