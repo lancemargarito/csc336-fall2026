@@ -1,13 +1,19 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState, useEffect} from 'react'
+// import heroImg from './assets/hero.png' These are for images but dont need them anymore.
+// import reactLogo from './assets/react.svg'
+// import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
   // food is a piece of state: data that, when it changes, should change the page.
   // setFood is the ONLY way to change it. Calling setFood tells React to redraw.
-  const [food, setFood] = useState("");
+  const [count, setCount] = useState(0);
+  const [food, setFood] = useState(""); 
+  // Whatever is in use state is the default, then named food and SetFood can be used to change the value.
+
+  useEffect(() => {
+    consolelog("Used!") 
+  }, [count]); // this is what will be watched (has to be things registered as state entities)
 
   // The same fetch code as Assignment 8. "/get/food" goes to the same server
   // that sent us this page, so we don't need "http://localhost:3000" in front.
@@ -17,14 +23,30 @@ function App() {
     setFood(data.name);
   }
 
+  function count_up(e) {
+
+  }
+
   // onClick={getFood} is React's version of addEventListener("click", getFood).
   // {food} puts the current value of food into the page.
   return (
+
+    // Use onclick instead of setEventListener within app.jsx / react.
+
+    <> 
+    <button onClick={count_up}> </button>
+
     <div>
       <h1>Hello from React!</h1>
       <button onClick={getFood}>Get a food</button>
       <p>The server says: {food}</p>
+
+      <p> hello from the underground </p>
+      <p> another test </p>
+
     </div>
+
+    </>
   );
 }
 
