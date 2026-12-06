@@ -6,6 +6,7 @@ const app = express();
 let port = process.env.PORT || 3000;
 
 // public/ is where Vite puts the built React app (see client/vite.config.js).
+app.use(express.json());
 app.use(express.static("public"));
 
 let client = new MongoClient(process.env.MONGODB_URI);
@@ -33,7 +34,7 @@ function generateBoard() {
         (Math.random() * 4)
     )];
 
-    whiteBackRank[oppositeColorBishopSquare] = "sameColorBishopSquare";
+    whiteBackRank[oppositeColorBishopSquare] = "whiteOppositeColorBishop";
     whiteBackRank[sameColorBishopSquare] = "whiteSameColorBishop";
 
     blackBackRank[oppositeColorBishopSquare] = "blackOppositeColorBishop";
@@ -99,10 +100,30 @@ function generateBoard() {
 // plan is for users to play multiple games at a time and fetch them by logging in
 // I don't think I'll save here to mongodb so that white actually has to do a move before saving
 // tested and can confirm it correctly sends a generated chess 960 board to the frontend (with valid positions)
-app.get("/get/newgame/:user", async (req, res) => {
+app.get("/api/newGame/", async (req, res) => {
     let newBoard = generateBoard();
     res.json(newBoard);
 })
+
+app.post("/api/postGame/:user", async (req, res) => {
+    let game = {
+        user: req.params.user,
+        board: req.body.board
+    };
+
+    let postedGame = await games.insertOne(game);
+    let gameID = postedGame.insertedId; // Gives me the ID from posted game, which I'll need to keep track of the game.
+
+    res.json({
+        gameID: gameID,
+        game: game
+    });
+});
+
+app.put("/api/updateBoard/game", async (req, res) => {
+
+
+});
 
 app.listen(port, () => {
     console.log("Server running at http://localhost:" + port);
