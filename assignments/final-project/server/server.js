@@ -48,7 +48,15 @@ app.delete("/api/delete/:id", async (req, res) => {
     res.json(allBooks);
 })
 
-// Not sure yet if I'll allow editing a book.
+// Switching ONLY the category for the columns.
+app.put("/api/books/:id", async (req, res) => {
+    let id = new ObjectId(req.params.id);
+
+    await books.updateOne({ _id: id }, { $set: { category: req.body.category } });
+
+    let allBooks = await books.find({}).toArray();
+    res.json(allBooks);
+})
 
 app.listen(port, () => {
     console.log("Server running at http://localhost:" + port);

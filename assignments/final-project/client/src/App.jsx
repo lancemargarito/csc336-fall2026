@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import Books from './Books.jsx'
+import AddBookForm from './AddBookForm.jsx'
 
 function App() {
   const [books, setBooks] = useState([])
@@ -12,17 +13,16 @@ function App() {
   }
 
   useEffect(() => {
-    fetchBooks();
+    fetchBooks(); // fetch all the books, then set it into books array
   }, []);
 
   return (
     <>
-    <h1> The reading bulletin board </h1>
-    <Books books={books} />
+    <h1> Book Club Bulletin Board! </h1>
+    <AddBookForm setBooks={setBooks} />
+    <Books books={books} setBooks={setBooks}/>
     </>
   );
-  
-
 }
 
 export default App
