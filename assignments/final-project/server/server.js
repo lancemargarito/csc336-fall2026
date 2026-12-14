@@ -22,6 +22,15 @@ function generateBoard() {
 
     let whiteBackRank = ["", "", "", "", "", "", "", ""];
     let blackBackRank = ["", "", "", "", "", "", "", ""];
+    
+    let blackPawnRank = []
+    let whitePawnRank = []
+
+    // Pawns for both sides.
+    for (let i = 0; i < 8; i++) {
+        blackPawnRank[i] = "blackPawn";
+        whitePawnRank[i] = "whitePawn";
+    }
 
     let queen = false;
     let knights = false;
@@ -34,11 +43,11 @@ function generateBoard() {
         (Math.random() * 4)
     )];
 
-    whiteBackRank[oppositeColorBishopSquare] = "whiteOppositeColorBishop";
-    whiteBackRank[sameColorBishopSquare] = "whiteSameColorBishop";
+    whiteBackRank[oppositeColorBishopSquare] = "whiteBishop"; //oppositeColor
+    whiteBackRank[sameColorBishopSquare] = "whiteBishop"; //sameColor
 
-    blackBackRank[oppositeColorBishopSquare] = "blackOppositeColorBishop";
-    blackBackRank[sameColorBishopSquare] = "blackSameColorBishop";
+    blackBackRank[oppositeColorBishopSquare] = "blackBishop"; //oppositeColor
+    blackBackRank[sameColorBishopSquare] = "blackBishop"; //sameColor
 
     while (true) { 
 
@@ -63,7 +72,6 @@ function generateBoard() {
             knights = true;
         }
 
-
         if (queen && knights) {
             break;
         }
@@ -79,20 +87,17 @@ function generateBoard() {
     whiteBackRank[whiteBackRank.indexOf("")] = "whiteRook";
     blackBackRank[blackBackRank.indexOf("")] = "blackRook";
 
-    let blackPawnRank = []
-    let whitePawnRank = []
-
-    // Pawns for both sides.
-    for (let i = 0; i < 8; i++) {
-        blackPawnRank[i] = "blackPawn";
-        whitePawnRank[i] = "whitePawn";
-    }
-
     let board = [
         blackBackRank, blackPawnRank,
         [], [], [], [],
         whitePawnRank, whiteBackRank
     ];
+
+    for (let i = 2; i < 6; i++) {
+        for (let j = 0; j < 8; j++) {
+            board[i][j] = null;
+        }
+    }
 
     return board;
 }
@@ -120,10 +125,26 @@ app.post("/api/postGame/:user", async (req, res) => {
     });
 });
 
-app.put("/api/updateBoard/game", async (req, res) => {
+// Have NOT tested yet.
+app.put("/api/updateBoard/:user/:id", async (req, res) => {
+    let game = {
+        user: req.params.user,
+        game_id: req.params.id,
+        board: req.body.board
+    };
 
+    await games.updateOne(
+        {_id: game_id},
+        {
+        $set: {text: board}
+        }
+    )
 
-});
+    let returnedGame = games.find({game_id});
+    res.json(returnedGame); // need to test this out
+
+})
+
 
 app.listen(port, () => {
     console.log("Server running at http://localhost:" + port);
