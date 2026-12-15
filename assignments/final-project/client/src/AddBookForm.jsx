@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+// The form for submitting books.
 export default function AddBookForm({ setBooks }) {
     let placeholderForm = {
     title: "",
@@ -43,9 +44,9 @@ export default function AddBookForm({ setBooks }) {
   return (
     <form onSubmit={submit} style={{ justifyContent: "center", margin:"20px"}}>
 
-      <input name="title" placeholder="Title" value={form.title} onChange={handleChange}/>
-      <input name="author" placeholder="Author" value={form.author} onChange={handleChange} />
-      <input name="genre" placeholder="Genre" value={form.genre} onChange={handleChange}/>
+      <input required name="title" placeholder="Title" value={form.title} onChange={handleChange}/>
+      <input required name="author" placeholder="Author" value={form.author} onChange={handleChange} />
+      <input required name="genre" placeholder="Genre" value={form.genre} onChange={handleChange}/>
       <input name="synopsis" placeholder="Synopsis" value={form.synopsis} onChange={handleChange} />
 
       <select name="category" value={form.category} onChange={handleChange}>

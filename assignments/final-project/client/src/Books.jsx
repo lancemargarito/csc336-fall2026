@@ -2,6 +2,7 @@ import {DragDropProvider} from "@dnd-kit/react";
 import {Draggable} from "./Draggable.jsx"
 import {Droppable} from "./Droppable.jsx"
 
+// Displaying books (draggables) onto the columns (droppables), and updating them accordingly.
 export default function Books({books, setBooks}) {
     
   let categories = ["Finished", "Reading", "Plan to Read"];
@@ -49,9 +50,18 @@ export default function Books({books, setBooks}) {
     setBooks(await response.json());
   }
 
+  async function deleteBook(id) { // Delete books given an ID.
+
+    setBooks((list) => list.filter((b) => b._id != id));
+
+    let response = await fetch("/api/delete/" + id, {method: "DELETE"});
+    let json = await response.json();
+    
+    setBooks(json);
+  }
+
 
 let categoryColumns = [];
-
 
 // For each column (book queue), add the books from that column and their information as a droppable.
 // The columns are draggable areas. Returns the entire drag drop provider.
@@ -63,10 +73,12 @@ for (let category of categories) {
 
       bookCards.push(
         <Draggable key={book._id} id={book._id}>
-          <h2>{book.title}</h2>
-          <div>{book.author}</div>
+          <h3> {book.title} </h3>
+          <div> {book.author} </div>
           <div>{book.genre}</div>
           <div>{book.synopsis}</div>
+          <button onClick={() => deleteBook(book._id)}> Delete </button>
+
         </Draggable>
       );
     }

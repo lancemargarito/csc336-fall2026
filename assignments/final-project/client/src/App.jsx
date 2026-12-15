@@ -4,9 +4,9 @@ import Books from './Books.jsx'
 import AddBookForm from './AddBookForm.jsx'
 
 function App() {
-  const [books, setBooks] = useState([])
+  const [books, setBooks] = useState([]) // Getter/setter for the books.
 
-  async function fetchBooks() {
+  async function fetchBooks() { // Fetch all books from mongodb.
     let response = await fetch("/api/books");
     let json = await response.json();
     setBooks(json);
@@ -22,7 +22,7 @@ function App() {
     <AddBookForm setBooks={setBooks} />
     <Books books={books} setBooks={setBooks}/>
     </>
-  );
+  ); // display everything, including the form to add books and the drag and drop context for all the books and their columns, plus header
 }
 
 export default App

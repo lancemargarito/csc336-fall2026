@@ -1,5 +1,6 @@
 import { useDroppable } from "@dnd-kit/react";
 
+// Create a droppable element, by giving it a unique id and anything going inside it (draggables).
 export function Droppable({ id, children }) {
   const { ref } = useDroppable({ id });
 

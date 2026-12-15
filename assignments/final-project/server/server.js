@@ -16,13 +16,13 @@ console.log("Connected to MongoDB");
 let database = client.db("csc336-finalProject")
 let books = database.collection("books");
 
-app.get("/api/books", async (req, res) => {
+app.get("/api/books", async (req, res) => { // Fetch all books
     let cursor = books.find({});
     let allBooks = await cursor.toArray();
     res.json(allBooks)
 })
 
-app.post("/api/addbook", async (req, res) => {
+app.post("/api/addbook", async (req, res) => { // Add a book to database, return all books.
     let newBook = {
         author: req.body.author,
         title: req.body.title,
@@ -38,7 +38,7 @@ app.post("/api/addbook", async (req, res) => {
     res.json(allBooks);
 })
 
-app.delete("/api/delete/:id", async (req, res) => {
+app.delete("/api/delete/:id", async (req, res) => { // Delete a book given it's ID, return remaining books.
     let id = new ObjectId(req.params.id)
 
     await books.deleteOne({_id: id});
@@ -48,7 +48,7 @@ app.delete("/api/delete/:id", async (req, res) => {
     res.json(allBooks);
 })
 
-// Switching ONLY the category for the columns.
+// Update the category of a book. Only used when dragging a book between different columns. Returns all books.
 app.put("/api/books/:id", async (req, res) => {
     let id = new ObjectId(req.params.id);
 
@@ -59,5 +59,5 @@ app.put("/api/books/:id", async (req, res) => {
 })
 
 app.listen(port, () => {
-    console.log("Server running at http://localhost:" + port);
+    console.log("Server running at:" + port);
 });
